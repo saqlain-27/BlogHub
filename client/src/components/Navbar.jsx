@@ -12,7 +12,7 @@ export default function Navbar() {
     return(
         <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-gray-200/30 shadow-md shadow-gray-300/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex min-h-16 items-center justify-between flex-wrap">
+                <div className="flex min-h-[70px] sm:min-h-16 items-center justify-between flex-wrap py-2 sm:py-0">
                     <Link to="/blogs" className="flex items-center space-x-3 group">
                         <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 w-10 h-10 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" viewBox="0 0 20 20" fill="currentColor">

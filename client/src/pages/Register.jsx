@@ -23,7 +23,7 @@ export default function Register(){
     }
 
     return(
-        <div className="bg-gradient-to-br from-cyan-50 to-blue-100 flex justify-center min-h-[calc(100vh-4rem)] mt-16 p-4 items-start pt-8 sm:items-center sm:pt-4">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4 pt-24 sm:pt-18">
 
             <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md transition-all duration-300 hover:shadow-2xl">
 
