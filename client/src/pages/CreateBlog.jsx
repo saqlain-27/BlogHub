@@ -12,7 +12,7 @@ export default function CreateBlog() {
         e.preventDefault();
 
         try {
-            await createBlog({title, content});
+            await createBlog({ title, content });
             toast.success("Blog published!");
             navigate("/dashboard");
         } catch (error) {
@@ -21,60 +21,64 @@ export default function CreateBlog() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 px-4 flex items-center justify-center pt-24 pb-8">
+        <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50/60 to-rose-50/50 px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 sm:pt-28 pb-12">
 
-        <form onSubmit={handleSubmit} className="bg-gradient-to-br from-slate-800 to-slate-700 max-w-2xl w-full rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-700">
-            <div className="text-center mb-8">
-                <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent mb-2">
-                    Create New Blog
-                </h1>
-                <p className="text-gray-300">Share your thoughts with the world</p>
-                <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-400 mx-auto rounded-full mt-4"></div>
-            </div>
+            <form onSubmit={handleSubmit} className="relative bg-[#fffbf7] max-w-2xl w-full rounded-3xl shadow-sm hover:shadow-md transition-[box-shadow,border-color] duration-200 p-6 sm:p-10 border border-amber-200/80 overflow-hidden">
+                {/* Top decorative accent gradient */}
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-amber-400 to-rose-500"></div>
 
-            <div className="mb-6">
-                <label className="block text-sm font-medium text-cyan-300 mb-3 flex items-center space-x-2"> 
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-cyan-400" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                    </svg>
-                    <span>Title</span>
-                </label>
-                <input type="text" className="w-full bg-slate-900/50 border-2 border-slate-600 rounded-lg px-5 py-3 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none transition duration-200 text-lg text-gray-200 placeholder-gray-500" 
-                placeholder="Enter blog title..."
-                value={title} 
-                onChange={(e) =>setTitle(e.target.value) } required />
-            </div>
+                <div className="text-center mb-8 pt-2">
+                    <h1 className="text-3xl sm:text-4xl font-extrabold text-amber-950 mb-2 tracking-tight">
+                        Create <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 bg-clip-text text-transparent">New Blog</span>
+                    </h1>
+                    <p className="text-amber-800/80 text-sm sm:text-base font-medium">Share your thoughts, stories, and expertise with the world</p>
+                </div>
 
-            <div className="mb-6">
-                <label className="block text-sm font-medium text-cyan-300 mb-3 flex items-center space-x-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-cyan-400" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
-                        <path fillRule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 001 1h6a1 1 0 001-1V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
-                    </svg>
-                    <span>Content</span>
-                </label>
-                <textarea rows="8"
-                    className="w-full bg-slate-900/50 border-2 border-slate-600 rounded-lg px-5 py-4 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none transition duration-200 text-base resize-y min-h-[250px] text-gray-200 placeholder-gray-500"
-                    placeholder="Write your blog content here..."
-                    value={content} onChange={(e) => setContent(e.target.value)} required />
-            </div>
+                <div className="mb-6">
+                    <label className="block text-sm font-semibold text-amber-950 mb-2 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-orange-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                        </svg>
+                        <span>Title</span>
+                    </label>
+                    <input type="text"
+                        className="w-full bg-white border border-amber-300/80 rounded-xl px-4 py-3 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 outline-none transition duration-150 text-base sm:text-lg text-amber-950 placeholder-gray-500 shadow-2xs"
+                        placeholder="Enter an engaging title..."
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)} required />
+                </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-                <button type="button" 
-                    onClick={() => navigate('/dashboard')} 
-                    className="px-6 py-3 bg-slate-700 text-gray-200 rounded-lg font-semibold hover:bg-slate-600 transition-colors flex-1 border border-slate-600">
-                    Cancel
-                </button>
-                <button type="submit" className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl flex-1 flex items-center justify-center space-x-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span>Publish Blog</span>
-                </button>
-            </div>
+                <div className="mb-8">
+                    <label className="block text-sm font-semibold text-amber-950 mb-2 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-orange-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                            <path fillRule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 001 1h6a1 1 0 001-1V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
+                        </svg>
+                        <span>Content</span>
+                    </label>
+                    <textarea rows="8"
+                        className="w-full bg-white border border-amber-300/80 rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 outline-none transition duration-150 text-sm sm:text-base resize-y min-h-[220px] text-amber-950 placeholder-gray-500 shadow-2xs [scrollbar-width:thin] [scrollbar-color:#fcd34d_transparent]"
+                        placeholder="Write your story here..."
+                        value={content}
+                        onChange={(e) => setContent(e.target.value)} required />
+                </div>
 
-        </form>
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    <button type="button"
+                        onClick={() => navigate('/dashboard')}
+                        className="px-6 py-3 bg-amber-100/90 hover:bg-amber-200 text-amber-900 rounded-xl font-semibold transition-colors duration-150 flex-1 border border-amber-300/80 cursor-pointer shadow-xs text-center order-2 sm:order-1">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        className="px-6 py-3 bg-gradient-to-r from-orange-500 via-amber-600 to-orange-600 hover:from-orange-600 hover:to-amber-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 flex-1 flex items-center justify-center space-x-2 cursor-pointer order-1 sm:order-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Publish Blog</span>
+                    </button>
+                </div>
+
+            </form>
         </div>
-    )
-
+    );
 }
