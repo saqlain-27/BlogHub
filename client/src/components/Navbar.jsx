@@ -24,7 +24,7 @@ export default function Navbar() {
                         </span>
                     </Link>
 
-                    <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap justify-center sm:justify-end">
+                    <div className="flex items-center justify-between gap-1.5 w-full sm:w-auto sm:gap-3 flex-wrap sm:flex-nowrap">
                         <Link to="/blogs" className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-950/80 hover:text-orange-600 hover:bg-amber-100/60 transition-colors duration-150">
                             Blogs
                         </Link>
